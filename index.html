@@ -49,14 +49,33 @@
       padding: 4rem 0;
     }
 
+    /* ===== Banner settings: tweak these to test ===== */
+    :root {
+      /* Height of the background image */
+      --banner-height: 380px;
+
+      /* Where the white card starts, measured from the top of the page.
+         This is also how much image is visible above the card.
+         Changing only --banner-height won't move the content. */
+      --card-offset: 240px;
+
+      /* Which part of the picture shows in the frame, vertically:
+         0% = top of the picture, 50% = middle, 100% = bottom */
+      --banner-focus-y: 25%;
+
+      /* Same thing horizontally:
+         0% = left edge, 50% = centre, 100% = right edge */
+      --banner-focus-x: 50%;
+    }
+
     .profile-banner {
-      height: 280px;
+      height: var(--banner-height);
       background-size: cover;
-      background-position: top center;
+      background-position: var(--banner-focus-x) var(--banner-focus-y);
     }
 
     .profile-card {
-      margin-top: -80px;
+      margin-top: calc(var(--card-offset) - var(--banner-height));
       padding-left: 220px;
       /* was 200px */
       position: relative;
@@ -171,7 +190,7 @@
     <!-- Hero / header (mobile friendly) -->
     <header class="profile-header">
       <!-- Banner -->
-      <div class="profile-banner" style="background-image: url(background.jpg); background-position: center;">
+      <div class="profile-banner" style="background-image: url(background.jpg);">
       </div>
 
       <!-- Content -->
@@ -548,9 +567,6 @@
   </main>
 
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
-  <script>
-    document.getElementById("year").textContent = new Date().getFullYear();
-  </script>
 </body>
 
 </html>
